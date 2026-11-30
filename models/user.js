@@ -1,0 +1,48 @@
+import { hash } from "bcrypt";
+import mongoose from "mongoose";
+
+
+const userSchema = new mongoose.Schema(
+  {
+    name : {
+      type :String,
+      required: true,
+      trim : true,
+    },
+    email:{
+      type :String,
+      required :true,
+      trim :true,
+      unique : true,
+      lowercase :true,
+
+    },
+
+    password:{
+      type :String,
+      required: true,
+      trim: true,
+
+    }, 
+    address:{
+      type :String
+    },
+  },
+
+  {
+    timestamps : true,
+  }
+);
+
+
+// It will used to encrypt password of the user
+userSchema.pre("save", async function() {
+  if(this.isModified("password")){
+this.password = await hash(this.password, 10)
+  }
+  
+})
+
+const User = mongoose.model("user", userSchema);
+export default User;
+

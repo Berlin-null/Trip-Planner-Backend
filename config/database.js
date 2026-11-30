@@ -1,9 +1,9 @@
-import mangoose from 'mangoose';
+import mongoose from 'mongoose';
 
 
 const connectDB = async() => {
 try{
-  await mangoose.connect('mangodb://127.0.0.1:27017/trip-planner');
+  await mongoose.connect(process.env.MONGO_URI);
   console.log("mangoDb connected Sucessfully");
 
 }
@@ -15,5 +15,7 @@ catch(error){
 
 
 };
+
+
 
 export default connectDB;
