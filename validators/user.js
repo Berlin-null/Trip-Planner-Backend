@@ -1,8 +1,9 @@
 import { body } from "express-validator";
 import User from "../models/user";
 import { ValidationError } from "../errors/validation";
+import { validate } from "./validate";
 
-const createUserValidator = [
+export const createUserValidator = [
 
     body('name')
       .notEmpty()
@@ -38,11 +39,13 @@ const createUserValidator = [
             throw new ValidationError("user already Exist")
           }
           return true;
-        })
+        }),
+
+        validate
 ]
 
 
-const updateUserValidator = [
+export const updateUserValidator = [
 
     body('name')
       .optional()
@@ -75,5 +78,12 @@ const updateUserValidator = [
             throw new ValidationError("user already Exist")
           }
           return true;
-        })
+        }),
+        validate
+        
 ]
+
+
+
+
+
